@@ -1,7 +1,13 @@
 import pathlib as p
 from file_replacer import *
 
-target_dir = p.Path.home() / "Pictures"
-target_suffix = ('.jpg', '.jpeg', '.png')
+pictures_path = p.Path.home() / "Pictures"
+videos_path = p.Path.home() / "Videos"
 
-replace_file_with_suffix(target_suffix, target_dir=target_dir)
+picture_suffixes = {('.jpg', '.jpeg', '.png') : pictures_path}
+video_suffixes = {('.mp4') : videos_path}
+
+print('organizing...')
+replace_file_with_suffix(picture_suffixes)
+replace_file_with_suffix(video_suffixes)
+print('organize finished.')
